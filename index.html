@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dilay CV & Blog</title>
+
+<style>
+
+:root{
+    --primary:#6366f1;
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --text:#333;
+    --radius:12px;
+    --padding:20px;
+    --shadow:0 6px 15px rgba(0,0,0,0.08);
+}
+
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+
+header{
+    background:var(--primary);
+    color:white;
+    padding:25px 15px;
+    text-align:center;
+}
+header h1{
+    margin:0;
+    font-size:2rem;
+}
+header p{
+    margin:5px 0 0 0;
+    font-style:italic;
+}
+
+
+.main-container{
+    display:flex;
+    flex-wrap:wrap;
+    width:90%;
+    max-width:1000px;
+    margin:30px auto;
+    gap:20px;
+}
+
+
+.cv-section{
+    flex:1 1 300px;
+    background:var(--card);
+    padding:var(--padding);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    min-width:280px;
+}
+
+.cv-section h2{
+    margin-top:0;
+    color:var(--primary);
+    border-bottom:2px solid var(--primary);
+    padding-bottom:5px;
+}
+
+
+.cv-section ul{
+    list-style:none;
+    padding-left:0;
+}
+.cv-section li{
+    margin-bottom:10px;
+}
+
+
+.blog-container{
+    flex:2 1 600px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+
+.blog-container > .post{
+    background:var(--card);
+    padding:var(--padding);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    border-left:6px solid transparent;
+    transition:0.3s;
+}
+.post.active{
+    border-left-color:var(--primary);
+}
+.post h2 + p{
+    color:#666;
+    font-size:0.95rem;
+}
+.post:hover{
+    transform:translateY(-4px);
+}
+.post a[href$=".pdf"]::after{
+    content:" 📄";
+}
+.post a[target="_blank"]{
+    color:#e11d48;
+    font-weight:bold;
+}
+.post p:only-child{
+    font-style:italic;
+}
+
+
+@media(max-width:900px){
+    .main-container{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Mini Blog/CV</h1>
+    <p>Dilay Özbudak</p>
+</header>
+
+<div class="main-container">
+
+    <div class="cv-section">
+        <h2>Hakkımda</h2>
+        <p>Merhaba ben Dilay. Bilgisayar hakkında her şeyi öğrenmek için çalışıyorum.</p>
+        <h2>Eğitim</h2>
+        <ul>
+            <li>Üniversite: Ankara Üniversitesi Nallıhan Meslek Yüksekokulu</li>
+            <li>Bölüm: Bilgisayar Programcılığı</li>
+        </ul>
+
+        <h2>Yetenekler</h2>
+        <ul>
+            <li>HTML, CSS, JavaScript</li>
+            <li>React & GitHub</li>
+            
+        </ul>
+
+        <h2>İletişim</h2>
+        <ul>
+            <li>Email: dilay@example.com</li>
+            <li>GitHub: <a href="https://github.com" target="_blank">GitHub profilim</a></li>
+        </ul>
+    </div>
+
+   
+    <div class="blog-container">
+        <div class="post active">
+            <h2>İlk Yazım</h2>
+            <p>İlk blog hesabı denemem.</p>
+            <a href="notlar.pdf">Notları indir</a>
+        </div>
+
+        <div class="post">
+            <h2>CSS Değişkenleri</h2>
+            <p>HTML, CSS öğrenmek zor ama çalışıyorum.</p>
+            <a href="https://github.com" target="_blank">Github profilim</a>
+        </div>
+
+        <div class="post">
+            <h2>Kısa Not</h2>
+            <p>Deneme.</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
